@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -27,6 +26,14 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Server') {
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=employee-management-api'
+                }
+            }
+        }
+
         stage('Package') {
             steps {
                 sh 'mvn package -DskipTests'
@@ -51,4 +58,3 @@ pipeline {
         }
     }
 }
-
